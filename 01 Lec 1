@@ -1,0 +1,116 @@
+# Count the work - Worst case on [4, 3, 2, 1]
+def insertion_sort_count(arr):
+  comparisons = 0
+  shifts = 0
+
+  for i in range(1, len(arr)):
+    key = arr[i]
+    j = i - 1
+
+    while j >= 0:
+      comparisons += 1
+      if arr[j] > key:
+        arr[j + 1] = arr[j]
+        shifts += 1
+        j -= 1
+      else:
+        break
+
+    arr[j + 1] = key
+
+  return arr, comparisons, shifts
+
+
+sorted_arr, comp, shf = insertion_sort_count([4, 3, 2, 1])
+print("Sorted:", sorted_arr)  # [1, 2, 3, 4]
+print("Comparisons:", comp)  # 6
+print("Shifts:", shf)  # 6
+
+#*****************************************************************************************************
+# Best case - Already sorted array [1, 2, 3, 4]
+sorted_arr, comp, shf = insertion_sort_count([1, 2, 3, 4])
+print("Sorted:", sorted_arr)  # [1, 2, 3, 4]
+print("Comparisons:", comp)  # 3
+print("Shifts:", shf)  # 0
+#*****************************************************************************************************
+# Scaling - Estimate time for n = 3000 given n = 1000 takes 2 ms
+n_old = 1000
+n_new = 3000
+t_old = 2  # ms
+
+factor = (n_new / n_old) ** 2  # 9.0
+t_new = t_old * factor
+
+print(f"Estimated time: {t_new} ms")  # 18.0 ms
+#****************************************************************************************************
+# Mini Project - Empirical analysis of insertion sort (comparisons, shifts, and timing)
+import random
+import time
+
+
+def insertion_sort_empirical(arr):
+  data = arr.copy()
+  comparisons = 0
+  shifts = 0
+
+  start_time = time.perf_counter()
+
+  for i in range(1, len(data)):
+    key = data[i]
+    j = i - 1
+
+    while j >= 0:
+      comparisons += 1
+      if data[j] > key:
+        data[j + 1] = data[j]
+        shifts += 1
+        j -= 1
+      else:
+        break
+
+    data[j + 1] = key
+
+  elapsed_ms = (time.perf_counter() - start_time) * 1000
+  return elapsed_ms, comparisons, shifts
+
+
+sizes = [100, 500, 1000, 2000, 3000, 4000, 5000]
+
+for n in sizes:
+  sorted_arr = list(range(n))
+  reverse_arr = list(range(n, 0, -1))
+  random_arr = [random.randint(0, n * 10) for _ in range(n)]
+
+  t_s, c_s, sh_s = insertion_sort_empirical(sorted_arr)
+  t_r, c_r, sh_r = insertion_sort_empirical(reverse_arr)
+  t_rnd, c_rnd, sh_rnd = insertion_sort_empirical(random_arr)
+
+  print(
+      f"n={n:4d} | Sorted: {t_s:.4f} ms (comp={c_s}, shift={sh_s}) | "
+      f"Reverse: {t_r:.4f} ms (comp={c_r}, shift={sh_r}) | "
+      f"Random: {t_rnd:.4f} ms (comp={c_rnd}, shift={sh_rnd})"
+  )
+  #********************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
